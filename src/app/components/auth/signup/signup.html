@@ -1,0 +1,244 @@
+
+<mat-card class="signup-card">
+
+  <!-- LEFT SIDE -->
+
+  <div class="left-section">
+
+    <!-- Header -->
+
+    <div class="header">
+
+      <div class="logo">
+        <span class="blue">F</span>
+        <span class="red">u</span>
+        <span class="yellow">n</span>
+        <span class="blue">d</span>
+        <span class="green">o</span>
+        <span class="red">o</span>
+        <span class="notes"> Notes</span>
+      </div>
+
+      <h1>Create your Account</h1>
+
+      <p class="subtitle">
+        Continue to Fundoo Notes
+      </p>
+
+    </div>
+
+    <!-- FORM -->
+
+    <form
+      [formGroup]="signupForm"
+      (ngSubmit)="signup()">
+
+      <!-- First Name + Last Name -->
+
+      <div class="name-row">
+
+        <mat-form-field appearance="outline">
+
+          <input
+            matInput
+            placeholder="First Name"
+            formControlName="firstName">
+
+    <mat-error
+*ngIf="signupForm.controls.firstName.hasError('pattern')">
+
+
+Enter valid First Name !
+
+</mat-error>
+
+          <!-- <mat-error *ngIf="signupForm.controls.firstName.touched &&
+                            signupForm.controls.firstName.hasError('minlength')">
+
+            Minimum 3 characters required
+
+          </mat-error> -->
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <input
+            matInput
+            placeholder="Last Name"
+            formControlName="lastName">
+
+         <mat-error
+*ngIf="signupForm.controls.lastName.hasError('pattern')">
+
+Only alphabets allow min 3 char
+
+</mat-error>
+
+        </mat-form-field>
+
+      </div>
+
+      <!-- Email -->
+
+      <mat-form-field
+        appearance="outline"
+        class="full-width">
+
+        <input
+          matInput
+          placeholder="Email"
+          formControlName="email">
+
+        <mat-error *ngIf="signupForm.controls.email.touched &&
+                          signupForm.controls.email.hasError('required')">
+
+          Email is required
+
+        </mat-error>
+
+     <mat-error
+*ngIf="signupForm.controls.email.hasError('pattern')">
+
+Please enter a valid email address.
+
+</mat-error>
+
+      </mat-form-field>
+
+      <p class="hint">
+
+        Use your email address.
+
+      </p>
+
+      <!-- Password -->
+
+      <div class="password-row">
+
+        <mat-form-field appearance="outline">
+
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            placeholder="Password"
+            formControlName="password">
+
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="togglePassword()">
+
+            <mat-icon>
+
+              {{hidePassword ? 'visibility' : 'visibility_off'}}
+
+            </mat-icon>
+
+          </button>
+
+          <mat-error *ngIf="signupForm.controls.password.touched &&
+                            signupForm.controls.password.hasError('required')">
+
+            Password is required
+
+          </mat-error>
+
+          <mat-error *ngIf="signupForm.controls.password.touched &&
+                            signupForm.controls.password.hasError('minlength')">
+
+            Minimum 8 characters required
+
+          </mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <input
+            matInput
+            [type]="hideConfirmPassword ? 'password' : 'text'"
+            placeholder="Confirm Password"
+            formControlName="confirmPassword">
+
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="toggleConfirmPassword()">
+
+            <mat-icon>
+
+              {{hideConfirmPassword ? 'visibility' : 'visibility_off'}}
+
+            </mat-icon>
+
+          </button>
+
+          <mat-error *ngIf="signupForm.controls.confirmPassword.touched &&
+                            signupForm.controls.confirmPassword.hasError('required')">
+
+            Confirm Password is required
+
+          </mat-error>
+
+       <mat-error *ngIf="signupForm.controls.confirmPassword.hasError('passwordMismatch') &&
+                  signupForm.controls.confirmPassword.touched">
+  Passwords do not match
+</mat-error>
+
+        </mat-form-field>
+
+      </div>
+
+      <!-- <mat-checkbox>
+
+        I agree to the Terms & Conditions
+
+      </mat-checkbox> -->
+
+      <!-- Bottom -->
+
+      <div class="bottom-section">
+
+        <a routerLink="/login">
+
+          Sign in instead
+
+        </a>
+
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit">
+
+          Next
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+
+  <div class="right-section">
+
+    <img
+      src="assets/images/signup-image.jpeg"
+      alt="Signup">
+
+    <p>
+
+      One account. All of Fundoo
+      <br>
+      working for you.
+
+    </p>
+
+  </div>
+
+</mat-card>

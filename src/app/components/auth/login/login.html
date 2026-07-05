@@ -1,0 +1,128 @@
+<mat-card class="login-card">
+
+    <!-- Logo -->
+
+    <div class="logo">
+
+        <span class="blue">F</span>
+        <span class="red">u</span>
+        <span class="yellow">n</span>
+        <span class="blue">d</span>
+        <span class="green">o</span>
+        <span class="red">o</span>
+
+        <span class="notes"> Notes</span>
+
+    </div>
+
+    <h2>Sign In</h2>
+
+    <p class="subtitle">
+
+        Use your Fundoo Notes Account
+
+    </p>
+
+    <form
+        [formGroup]="loginForm"
+        (ngSubmit)="login()">
+
+        <!-- Email -->
+
+        <mat-form-field appearance="outline">
+
+            <mat-label>Email</mat-label>
+
+            <input
+                matInput
+                type="email"
+                placeholder="Enter Email"
+                formControlName="email">
+
+            <mat-error *ngIf="loginForm.controls.email.touched && loginForm.controls.email.hasError('required')">
+
+                Email is required
+
+            </mat-error>
+
+            <mat-error *ngIf="loginForm.controls.email.touched && loginForm.controls.email.hasError('pattern')">
+
+                Please enter a valid email
+
+            </mat-error>
+
+        </mat-form-field>
+
+        <!-- Password -->
+
+        <mat-form-field appearance="outline">
+
+            <mat-label>Password</mat-label>
+
+            <input
+                matInput
+                [type]="hidePassword ? 'password' : 'text'"
+                placeholder="Enter Password"
+                formControlName="password">
+
+            <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                (click)="togglePassword()">
+
+                <mat-icon>
+
+                    {{ hidePassword ? 'visibility' : 'visibility_off' }}
+
+                </mat-icon>
+
+            </button>
+
+            <mat-error *ngIf="loginForm.controls.password.touched && loginForm.controls.password.hasError('required')">
+
+                Password is required
+
+            </mat-error>
+
+            <mat-error *ngIf="loginForm.controls.password.touched && loginForm.controls.password.hasError('minlength')">
+
+                Password must be at least 8 characters.
+
+            </mat-error>
+
+        </mat-form-field>
+
+        <a
+            routerLink="/forgot-password"
+            class="forgot-password">
+
+            Forgot Password?
+
+        </a>
+
+        <div class="button-section">
+
+            <a
+                routerLink="/signup"
+                class="create-account">
+
+                Create Account
+
+            </a>
+
+            <button
+                mat-flat-button
+                color="primary"
+                class="login-btn"
+                type="submit">
+
+                Login
+
+            </button>
+
+        </div>
+
+    </form>
+
+</mat-card>
