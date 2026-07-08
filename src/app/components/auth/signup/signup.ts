@@ -1,16 +1,14 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-
+import { RouterLink , Router } from '@angular/router';
+import { AuthService } from '../../../services/auth.service';
 import {
   ReactiveFormsModule,
   FormGroup,
   FormControl,
   Validators
 } from '@angular/forms';
-
 // import { passwordMatchValidator } from '../../../validators/password-match.validator';
-
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -18,6 +16,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
+import { NotificationService } from '../../../services/notification.service';
 @Component({
   selector: 'app-signup',
   standalone: true,
@@ -54,10 +53,10 @@ export class Signup {
         Validators.pattern('^[A-Za-z]{3,200}$')
       ]),
 
-    email:new FormControl('',[
-    Validators.required,
+      email:new FormControl('',[
+      Validators.required,
 
-    Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'
+      Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'
 )
 ]),
 
@@ -76,15 +75,21 @@ export class Signup {
     // }
   );
 
-  constructor() {
+  constructor(
+  private authService: AuthService,
+  private router: Router,
+  private notification: NotificationService
 
-    this.signupForm.get('password')?.valueChanges.subscribe(() => {
+  
+) {
 
-      this.signupForm.get('confirmPassword')?.updateValueAndValidity();
+  this.signupForm.get('password')?.valueChanges.subscribe(() => {
 
-    });
+    this.signupForm.get('confirmPassword')?.updateValueAndValidity();
 
-  }
+  });
+
+}
 
   togglePassword() {
 
@@ -100,16 +105,47 @@ export class Signup {
 
   signup() {
 
-    this.signupForm.markAllAsTouched();
+  this.signupForm.markAllAsTouched();
 
-    if (this.signupForm.invalid) {
+  if (this.signupForm.invalid) {
+    return;
+  }
 
-      return;
+  const signupData = {
+
+    firstName: this.signupForm.value.firstName!,
+
+    lastName: this.signupForm.value.lastName!,
+
+    email: this.signupForm.value.email!,
+
+    password: this.signupForm.value.password!
+
+  };
+
+  this.authService.signup(signupData).subscribe({
+
+    next: (response) => {
+
+      console.log('Registration Successful');
+
+
+      this.notification.success(response.message);
+      this.router.navigate(['/login']);
+
+    },
+
+    error: (error) => {
+
+      console.log('Registration Failed');
+
+      this.notification.error(error.error);
 
     }
 
-    console.log(this.signupForm.value);
-
-  }
+  });
 
 }
+}
+
+

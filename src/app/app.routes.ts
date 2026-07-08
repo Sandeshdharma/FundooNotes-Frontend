@@ -32,9 +32,20 @@ export const routes: Routes = [
     component: ResetPassword
   },
 
-//   {
-//     path: 'dashboard',
-//     component: Dashboard
-//   }
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+        import('./components/dashboard/dashboard')
+        .then(c => c.Dashboard)
+  },
+
+  {
+  path: 'reset-password',
+  loadComponent: () =>
+    import('./components/auth/reset-password/reset-password')
+      .then(m => m.ResetPassword)
+  }
+
+
 
 ];

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 
 import {
   ReactiveFormsModule,
@@ -8,6 +8,10 @@ import {
   FormGroup,
   Validators
 } from '@angular/forms';
+
+import { AuthService } from '../../../services/auth.service';
+import { NotificationService } from '../../../services/notification.service';
+import { ForgotPasswordModel } from '../../../models/forgot-password.model';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -31,7 +35,6 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class ForgotPassword {
 
-  // Reactive Form
   forgotPasswordForm = new FormGroup({
 
     email: new FormControl('', [
@@ -43,19 +46,43 @@ export class ForgotPassword {
 
   });
 
-  // Submit Method
+  constructor(
+    private authService: AuthService,
+    private notification: NotificationService,
+    private router: Router
+  ) {}
+
   forgotPassword(): void {
 
+    this.forgotPasswordForm.markAllAsTouched();
+
     if (this.forgotPasswordForm.invalid) {
-
-      // Show all validation errors
-      this.forgotPasswordForm.markAllAsTouched();
       return;
-
     }
 
-    // API call will be added here later
-    console.log('Forgot Password Form:', this.forgotPasswordForm.value);
+    const forgotPasswordData: ForgotPasswordModel = {
+
+      email: this.forgotPasswordForm.value.email!
+
+    };
+
+    this.authService.forgotPassword(forgotPasswordData).subscribe({
+
+      next: (response) => {
+
+        this.notification.success(response.message);
+
+        this.router.navigate(['/login']);
+
+      },
+
+      error: (error) => {
+
+        this.notification.error(error.error.message);
+
+      }
+
+    });
 
   }
 

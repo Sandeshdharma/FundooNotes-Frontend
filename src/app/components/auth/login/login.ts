@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import {
   ReactiveFormsModule,
@@ -14,6 +14,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+
+import { AuthService } from '../../../services/auth.service';
+import { NotificationService } from '../../../services/notification.service';
+
+import { LoginModel } from '../../../models/login.model';
 
 @Component({
   selector: 'app-login',
@@ -33,41 +38,89 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class Login {
 
-  hidePassword: boolean = true;
+  hidePassword = true;
+
+  constructor(
+
+    private authService: AuthService,
+
+    private notification: NotificationService,
+
+    private router: Router
+
+  ) {}
 
   loginForm = new FormGroup({
 
     email: new FormControl('', [
+
       Validators.required,
-  Validators.pattern(
+
+      Validators.pattern(
         '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'
       )
+
     ]),
 
     password: new FormControl('', [
+
       Validators.required,
+
       Validators.minLength(8)
+
     ])
 
   });
 
   togglePassword() {
+
     this.hidePassword = !this.hidePassword;
+
   }
 
   login() {
 
-    if (this.loginForm.invalid) {
+    this.loginForm.markAllAsTouched();
 
-      this.loginForm.markAllAsTouched();
+    if (this.loginForm.invalid) {
 
       return;
 
     }
 
-    console.log("Login Successful");
+    const loginData: LoginModel = {
 
-    console.log(this.loginForm.value);
+      email: this.loginForm.value.email!,
+
+      password: this.loginForm.value.password!
+
+    };
+
+    this.authService.login(loginData).subscribe({
+
+      next: (response) => {
+
+        console.log("Login Response");
+
+        localStorage.setItem('token',response.data.token);
+        localStorage.setItem('userId',response.data.userId.toString());
+        localStorage.setItem('firstName', response.data.firstName);
+        localStorage.setItem('lastName', response.data.lastName);
+        localStorage.setItem('email', response.data.email);
+        this.notification.success(response.message);
+
+        this.router.navigate(['/dashboard']);
+      },
+
+      error: (error) => {
+
+        console.log("Login Error");
+
+        this.notification.error(error.error.message);
+
+      }
+
+    });
 
   }
 
