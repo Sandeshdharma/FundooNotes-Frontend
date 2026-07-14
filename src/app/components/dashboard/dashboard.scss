@@ -1,15 +1,12 @@
-.dashboard-container{
-
-    display:flex;
-
+.dashboard-container {
+    display: flex;
 }
 
-.dashboard-content{
-
-    flex:1;
-
-    padding:30px;
-
-    background:#f8f9fa;
-
+.dashboard-content {
+    flex: 1;
+    padding: 30px;
+    background: #fff;
+    min-width: 0;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
 }

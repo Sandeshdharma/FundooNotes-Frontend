@@ -144,3 +144,30 @@ mat-form-field {
     height:45px;
 
 }
+
+
+.loading-content{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+}
+
+.loading-content span{
+
+    color:white;
+
+    font-size:14px;
+
+}
+
+.login-btn{
+
+    min-width:150px;
+
+}

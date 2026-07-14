@@ -32,3 +32,19 @@ body {
 }
 
 /* Aap apne custom global styles is line ke niche add kar sakte hain */
+
+// Use the outlined icon set app-wide instead of the solid/filled default
+.material-icons {
+  font-family: 'Material Icons Outlined';
+}
+
+.edit-note-dialog-container .mdc-dialog__surface {
+  border-radius: 8px !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.edit-note-dialog-container mat-dialog-container {
+  padding: 0 !important;
+}

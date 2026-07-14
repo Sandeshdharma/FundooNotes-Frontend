@@ -1,0 +1,64 @@
+<div class="collaborator-header">
+    <h2 mat-dialog-title>Collaborators</h2>
+</div>
+
+<div class="dialog-body">
+
+    <!-- Owner -->
+    <div class="person">
+        <div class="avatar owner">
+            {{ ownerInitial | uppercase }}
+        </div>
+        <div class="details">
+            <div class="name">
+                {{ ownerFirstName }} {{ ownerLastName }} <span class="role-text">(Owner)</span>
+            </div>
+            <div class="email">
+                {{ ownerEmail }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Existing Collaborators -->
+    @for(collaborator of collaborators(); track collaborator.collaboratorId){
+    <div class="person collaborator-row">
+        <div class="avatar">
+            {{ collaborator.firstName.charAt(0) | uppercase }}
+        </div>
+        <div class="details">
+            <div class="name">
+                {{ collaborator.firstName }} {{ collaborator.lastName }}
+            </div>
+            <div class="email">
+                {{ collaborator.email }}
+            </div>
+        </div>
+        <button
+            *ngIf="currentUserEmail === ownerEmail || currentUserEmail === collaborator.email"
+            mat-icon-button
+            class="remove-btn"
+            (click)="removeCollaborator(collaborator.email)">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    }
+
+    <!-- Add Collaborator -->
+    <div class="person add-box">
+        <div class="avatar add-icon">
+            <mat-icon>person_add</mat-icon>
+        </div>
+        <input
+            type="email"
+            placeholder="Person or email to share with"
+            [(ngModel)]="email"
+            (keyup.enter)="addCollaborator()"
+        >
+    </div>
+
+</div>
+
+<div class="dialog-actions">
+    <button mat-button class="cancel-btn" (click)="close()">Cancel</button>
+    <button mat-button class="save-btn" (click)="save()">Save</button>
+</div>

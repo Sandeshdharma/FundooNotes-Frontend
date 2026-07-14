@@ -15,6 +15,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AuthService } from '../../../services/auth.service';
 import { NotificationService } from '../../../services/notification.service';
 
@@ -31,12 +32,15 @@ import { LoginModel } from '../../../models/login.model';
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './login.html',
   styleUrl: './login.scss'
 })
 export class Login {
+
+  loading =false;
 
   hidePassword = true;
 
@@ -88,6 +92,8 @@ export class Login {
 
     }
 
+    this.loading = true;
+
     const loginData: LoginModel = {
 
       email: this.loginForm.value.email!,
@@ -99,6 +105,8 @@ export class Login {
     this.authService.login(loginData).subscribe({
 
       next: (response) => {
+
+        this.loading = false;
 
         console.log("Login Response");
 
@@ -113,6 +121,8 @@ export class Login {
       },
 
       error: (error) => {
+
+        this.loading = false;
 
         console.log("Login Error");
 

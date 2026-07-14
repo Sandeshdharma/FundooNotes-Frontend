@@ -1,0 +1,177 @@
+.note-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.note-card.white-note {
+    border-color: #e0e0e0;
+}
+
+.note-select {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    z-index: 5;
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: #202124;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .15s ease;
+}
+
+.note-card:hover .note-select {
+    opacity: 1;
+}
+
+.note-select.selected {
+    opacity: 1;
+}
+
+.note-card.is-selected {
+    border-color: #202124;
+}
+
+.note-pin {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    color: #5f6368;
+    opacity: 0;
+    transition: opacity .15s ease;
+}
+
+.note-card:hover .note-pin {
+    opacity: 1;
+}
+
+.note-pin.pinned {
+    opacity: 1;
+}
+
+.note-pin mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.note-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #202124;
+    margin-bottom: 8px;
+    padding-right: 30px;
+    word-wrap: break-word;
+}
+
+.note-content {
+    font-size: 14px;
+    color: #202124;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+// ---------- card actions ----------
+.note-actions {
+    display: flex;
+    gap: 2px;
+    margin-top: 8px;
+    opacity: 0;
+    transition: opacity .15s ease;
+}
+
+.note-card:hover .note-actions {
+    opacity: 1;
+}
+
+.note-actions button {
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    color: #5f6368;
+}
+
+.note-actions mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+// ---------- color palette ----------
+.palette {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
+}
+
+.swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    &:hover {
+        border-color: #202124;
+    }
+
+    &.selected {
+        border-color: #a142f4;
+    }
+}
+
+// ---------- Search Highlight ----------
+::ng-deep .search-highlight {
+    background-color: rgba(253, 204, 38, 0.5);
+    border-radius: 2px;
+}
+.note-labels-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.label-chip {
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    
+    .remove-label {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+        margin-left: 4px;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+    
+    &:hover .remove-label {
+        opacity: 1;
+    }
+}
+

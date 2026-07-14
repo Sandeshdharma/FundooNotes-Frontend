@@ -52,13 +52,6 @@ Enter valid First Name !
 
 </mat-error>
 
-          <!-- <mat-error *ngIf="signupForm.controls.firstName.touched &&
-                            signupForm.controls.firstName.hasError('minlength')">
-
-            Minimum 3 characters required
-
-          </mat-error> -->
-
         </mat-form-field>
 
         <mat-form-field appearance="outline">
@@ -192,12 +185,6 @@ Please enter a valid email address.
 
       </div>
 
-      <!-- <mat-checkbox>
-
-        I agree to the Terms & Conditions
-
-      </mat-checkbox> -->
-
       <!-- Bottom -->
 
       <div class="bottom-section">
@@ -208,14 +195,32 @@ Please enter a valid email address.
 
         </a>
 
-        <button
-          mat-flat-button
-          color="primary"
-          type="submit">
+       <button
+    mat-flat-button
+    color="primary"
+    class="signup-btn"
+    type="submit"
+    [disabled]="loading || signupForm.invalid">
 
-          Next
+    @if(!loading){
 
-        </button>
+        Create Account
+
+    }
+
+    @else{
+
+        <div class="loading-content">
+
+            <mat-spinner diameter="18"></mat-spinner>
+
+            <span>Registering...</span>
+
+        </div>
+
+    }
+
+</button>
 
       </div>
 

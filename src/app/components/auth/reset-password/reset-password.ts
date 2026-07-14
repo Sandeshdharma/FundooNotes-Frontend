@@ -24,6 +24,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-reset-password',
@@ -36,7 +37,8 @@ import { MatIconModule } from '@angular/material/icon';
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './reset-password.html',
   styleUrl: './reset-password.scss'
@@ -44,9 +46,9 @@ import { MatIconModule } from '@angular/material/icon';
 
 export class ResetPassword implements OnInit {
 
-  // ==========================
-  // Variables
-  // ==========================
+  loading = false;
+
+ 
 
   hidePassword = true;
 
@@ -115,6 +117,8 @@ resetPassword(): void {
 
   }
 
+  this.loading = true;
+
   if (!this.token) {
 
     this.notification.error("Invalid or Missing Reset Token");
@@ -136,6 +140,8 @@ resetPassword(): void {
 
         next: (response) => {
 
+          this.loading = false;
+
           console.log(response);
 
           this.notification.success(response.message);
@@ -145,6 +151,7 @@ resetPassword(): void {
         },
 
         error: (error) => {
+          this.loading = false;
 
           console.log(error);
 

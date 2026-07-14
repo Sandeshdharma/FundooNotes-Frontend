@@ -1,0 +1,38 @@
+@if (notes().length === 0) {
+    <div class="empty-state">
+        <mat-icon class="empty-icon">lightbulb</mat-icon>
+        <p>Notes that you add appear here</p>
+    </div>
+} @else {
+    @if (pinnedNotes().length > 0) {
+        <div class="section-container">
+            <div class="section-title">PINNED</div>
+            <div class="notes" [class.list-view]="!gridView()">
+                @for (note of pinnedNotes(); track note.id) {
+                    <app-note-card 
+                        [note]="note" 
+                        [isSelected]="selectedIds.has(note.id)"
+                        (click)="toggleSelect(note.id)">
+                    </app-note-card>
+                }
+            </div>
+        </div>
+    }
+
+    @if (otherNotes().length > 0) {
+        <div class="section-container">
+            @if (pinnedNotes().length > 0) {
+                <div class="section-title">OTHERS</div>
+            }
+            <div class="notes" [class.list-view]="!gridView()">
+                @for (note of otherNotes(); track note.id) {
+                    <app-note-card 
+                        [note]="note" 
+                        [isSelected]="selectedIds.has(note.id)"
+                        (click)="toggleSelect(note.id)">
+                    </app-note-card>
+                }
+            </div>
+        </div>
+    }
+}

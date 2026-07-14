@@ -1,0 +1,76 @@
+<div class="edit-note-container" [style.background]="editedColor">
+    <div class="composer-title-row">
+        <input
+            type="text"
+            class="composer-title"
+            placeholder="Title"
+            [(ngModel)]="editedTitle">
+
+        <button mat-icon-button
+            [matTooltip]="note.pinned ? 'Unpin note' : 'Pin note'"
+            [class.pinned]="note.pinned">
+            <mat-icon>{{ note.pinned ? 'push_pin' : 'push_pin' }}</mat-icon>
+        </button>
+    </div>
+
+    <textarea
+        class="composer-content"
+        placeholder="Take a note..."
+        rows="3"
+        [(ngModel)]="editedContent"></textarea>
+
+    <div class="composer-actions">
+        <div class="composer-tools">
+            <button mat-icon-button matTooltip="Formatting options" disabled>
+                <mat-icon>format_color_text</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="Background options"
+                (click)="isPaletteOpen = !isPaletteOpen">
+                <mat-icon>palette</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="Remind me" disabled>
+                <mat-icon>add_alert</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="Collaborator" disabled>
+                <mat-icon>person_add</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="Add image" disabled>
+                <mat-icon>image</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="Archive" disabled>
+                <mat-icon>archive</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="More" disabled>
+                <mat-icon>more_vert</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="Undo" disabled>
+                <mat-icon>undo</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="Redo" disabled>
+                <mat-icon>redo</mat-icon>
+            </button>
+        </div>
+
+        <button mat-button class="close-btn" (click)="close()">Close</button>
+    </div>
+
+    @if (isPaletteOpen) {
+        <div class="palette composer-palette">
+            @for (color of colors; track color) {
+                <span
+                    class="swatch"
+                    [style.background]="color"
+                    [class.selected]="editedColor === color"
+                    (click)="setColor(color)"></span>
+            }
+        </div>
+    }
+</div>

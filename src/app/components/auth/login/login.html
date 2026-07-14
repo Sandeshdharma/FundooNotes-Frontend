@@ -112,14 +112,31 @@
             </a>
 
             <button
-                mat-flat-button
-                color="primary"
-                class="login-btn"
-                type="submit">
+    mat-flat-button
+    color="primary"
+    class="login-btn"
+    type="submit"
+    [disabled]="loading || loginForm.invalid">
 
-                Login
+    @if(!loading){
 
-            </button>
+        Login
+
+    }
+
+    @else{
+
+        <div class="loading-content">
+
+            <mat-spinner diameter="18"></mat-spinner>
+
+            <span>Signing..</span>
+
+        </div>
+
+    }
+
+</button>
 
         </div>
 

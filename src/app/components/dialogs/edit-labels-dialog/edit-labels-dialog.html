@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>Edit labels</h2>
+<mat-dialog-content>
+  <div class="create-label-row">
+    <mat-icon class="close-icon" (click)="newLabelName = ''">close</mat-icon>
+    <input type="text" placeholder="Create new label" [(ngModel)]="newLabelName" (keyup.enter)="createLabel()">
+    <mat-icon class="check-icon" (click)="createLabel()" *ngIf="newLabelName">check</mat-icon>
+  </div>
+  
+  <div class="label-list">
+    <div class="label-row" *ngFor="let label of labels">
+      <mat-icon *ngIf="!label.isEditing" class="label-icon">label</mat-icon>
+      <mat-icon *ngIf="label.isEditing" class="delete-icon" (click)="deleteLabel(label.labelId)">delete</mat-icon>
+      
+      <input type="text" [(ngModel)]="label.labelName" (focus)="toggleEdit(label)" (blur)="updateLabel(label)" (keyup.enter)="updateLabel(label)">
+      
+      <mat-icon class="edit-icon" *ngIf="!label.isEditing" (click)="toggleEdit(label)">edit</mat-icon>
+      <mat-icon class="check-icon" *ngIf="label.isEditing" (click)="updateLabel(label)">check</mat-icon>
+    </div>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="closeDialog()">Done</button>
+</mat-dialog-actions>

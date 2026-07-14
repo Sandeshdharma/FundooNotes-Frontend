@@ -1,0 +1,72 @@
+.create-label-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+  
+  input {
+    border: none;
+    outline: none;
+    flex: 1;
+    margin: 0 10px;
+    font-size: 14px;
+  }
+  
+  .close-icon, .check-icon {
+    cursor: pointer;
+    color: #5f6368;
+    &:hover { color: #202124; }
+  }
+}
+
+.label-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  
+  &:hover {
+    .label-icon { display: none; }
+    .delete-icon { display: block; }
+    .edit-icon { opacity: 1; }
+  }
+  
+  .delete-icon {
+    display: none;
+    cursor: pointer;
+    color: #5f6368;
+    &:hover { color: #d93025; }
+  }
+  
+  .label-icon {
+    color: #5f6368;
+  }
+  
+  input {
+    border: none;
+    outline: none;
+    flex: 1;
+    margin: 0 10px;
+    font-size: 14px;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    
+    &:focus {
+      border-bottom: 1px solid #e0e0e0;
+    }
+  }
+  
+  .edit-icon, .check-icon {
+    cursor: pointer;
+    color: #5f6368;
+    &:hover { color: #202124; }
+  }
+  
+  .edit-icon {
+    opacity: 0;
+  }
+}

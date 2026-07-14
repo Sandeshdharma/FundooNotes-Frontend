@@ -1,0 +1,124 @@
+<div class="note-composer" [style.background]="composerColor">
+
+    @if (!isExpanded) {
+
+        <div class="composer-collapsed">
+
+            <input
+                type="text"
+                placeholder="Take a note..."
+                readonly
+                (click)="isExpanded = true">
+
+            <button mat-icon-button matTooltip="New list">
+                <mat-icon>check_box</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="New note with drawing">
+                <mat-icon>brush</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="New note with image">
+                <mat-icon>image</mat-icon>
+            </button>
+
+        </div>
+
+    } @else {
+
+        <div class="composer-expanded">
+
+            <div class="composer-title-row">
+
+                <input
+                    type="text"
+                    class="composer-title"
+                    placeholder="Title"
+                    [(ngModel)]="newTitle">
+
+                <button mat-icon-button
+                    [matTooltip]="composerPinned ? 'Unpin note' : 'Pin note'"
+                    [class.pinned]="composerPinned"
+                    (click)="composerPinned = !composerPinned">
+                    <mat-icon>{{ composerPinned ? 'push_pin' : 'push_pin' }}</mat-icon>
+                </button>
+
+            </div>
+
+            <textarea
+                class="composer-content"
+                placeholder="Take a note..."
+                rows="3"
+                [(ngModel)]="newContent"></textarea>
+
+            <div class="composer-actions">
+
+                <div class="composer-tools">
+
+                    <button mat-icon-button matTooltip="Formatting options">
+                        <mat-icon>format_color_text</mat-icon>
+                    </button>
+
+                    <button mat-icon-button matTooltip="Background options"
+                        (click)="composerPaletteOpen = !composerPaletteOpen">
+                        <mat-icon>palette</mat-icon>
+                    </button>
+
+                    <button mat-icon-button matTooltip="Remind me">
+                        <mat-icon>add_alert</mat-icon>
+                    </button>
+
+                    <button mat-icon-button matTooltip="Collaborator">
+                        <mat-icon>person_add</mat-icon>
+                    </button>
+
+                    <button mat-icon-button matTooltip="Add image">
+                        <mat-icon>image</mat-icon>
+                    </button>
+
+                    <button mat-icon-button matTooltip="Archive"
+                        (click)="saveNote(true)">
+                        <mat-icon>archive</mat-icon>
+                    </button>
+
+                    <button mat-icon-button matTooltip="More">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+
+                    <button mat-icon-button matTooltip="Undo" disabled>
+                        <mat-icon>undo</mat-icon>
+                    </button>
+
+                    <button mat-icon-button matTooltip="Redo" disabled>
+                        <mat-icon>redo</mat-icon>
+                    </button>
+
+                </div>
+
+                <button mat-button class="close-btn" (click)="saveNote()">Close</button>
+
+            </div>
+
+            @if (composerPaletteOpen) {
+
+                <div class="palette composer-palette">
+
+                    @for (color of colors; track color) {
+
+                        <span
+                            class="swatch"
+                            [style.background]="color"
+                            [class.selected]="composerColor === color"
+                            (click)="composerColor = color; composerPaletteOpen = false"></span>
+
+                    }
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+</div>

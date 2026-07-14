@@ -17,6 +17,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-forgot-password',
@@ -28,12 +29,16 @@ import { MatButtonModule } from '@angular/material/button';
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
-    MatButtonModule
+    MatButtonModule,
+    MatProgressSpinnerModule
+
   ],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.scss'
 })
 export class ForgotPassword {
+
+  loading = false;
 
   forgotPasswordForm = new FormGroup({
 
@@ -60,6 +65,8 @@ export class ForgotPassword {
       return;
     }
 
+    this.loading = true;
+
     const forgotPasswordData: ForgotPasswordModel = {
 
       email: this.forgotPasswordForm.value.email!
@@ -70,6 +77,8 @@ export class ForgotPassword {
 
       next: (response) => {
 
+        this.loading  = false;
+
         this.notification.success(response.message);
 
         this.router.navigate(['/login']);
@@ -77,6 +86,8 @@ export class ForgotPassword {
       },
 
       error: (error) => {
+
+        this.loading = false;
 
         this.notification.error(error.error.message);
 

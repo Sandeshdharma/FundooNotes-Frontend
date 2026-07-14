@@ -1,0 +1,119 @@
+<div
+    class="note-card"
+    [style.background]="note.color"
+    [class.white-note]="note.color === '#ffffff'"
+    [class.is-selected]="isSelected"
+    (click)="openEditDialog()">
+
+    <button mat-icon-button class="note-pin"
+        [matTooltip]="note.pinned ? 'Unpin note' : 'Pin note'"
+        [class.pinned]="note.pinned"
+        (click)="$event.stopPropagation(); togglePin()">
+        <mat-icon>push_pin</mat-icon>
+    </button>
+
+    @if (note.title) {
+        <div class="note-title" [innerHTML]="note.title | highlight:notesService.searchKeyword()"></div>
+    }
+
+    <div class="note-content" [innerHTML]="note.content | highlight:notesService.searchKeyword()"></div>
+
+    @if (note.noteLabels && note.noteLabels.length > 0) {
+        <div class="note-labels-container">
+            @for (nl of note.noteLabels; track nl.labelId) {
+                <div class="label-chip" (click)="$event.stopPropagation()">
+                    <span>{{ nl.label?.labelName }}</span>
+                    <mat-icon class="remove-label" (click)="removeLabel(nl.labelId); $event.stopPropagation()">close</mat-icon>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="note-actions" (click)="$event.stopPropagation()">
+
+        @if (!note.deleted) {
+            <button mat-icon-button matTooltip="Background options"
+                (click)="togglePalette()">
+                <mat-icon>palette</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="Remind me">
+                <mat-icon>add_alert</mat-icon>
+            </button>
+
+          <button
+    mat-icon-button
+    (click)="openCollaboratorDialog(); $event.stopPropagation()">
+
+    <mat-icon>
+
+        person_add
+
+    </mat-icon>
+
+</button>
+
+            <button mat-icon-button matTooltip="Add image">
+                <mat-icon>image</mat-icon>
+            </button>
+
+            <button mat-icon-button [matTooltip]="note.archived ? 'Unarchive' : 'Archive'"
+                (click)="archive()">
+                <mat-icon>{{ note.archived ? 'unarchive' : 'archive' }}</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="More"
+                [matMenuTriggerFor]="noteMenu">
+                <mat-icon>more_vert</mat-icon>
+            </button>
+
+            <mat-menu #noteMenu="matMenu">
+                <button mat-menu-item (click)="moveToBin()">
+                    Delete note
+                </button>
+                <button mat-menu-item [matMenuTriggerFor]="addLabelMenu" (click)="$event.stopPropagation()">
+                    Add label
+                </button>
+            </mat-menu>
+
+            <mat-menu #addLabelMenu="matMenu" (click)="$event.stopPropagation()">
+                <div (click)="$event.stopPropagation()">
+                    @for (label of allLabels(); track label.labelId) {
+                        <button mat-menu-item (click)="toggleNoteLabel(label); $event.stopPropagation()">
+                            <mat-icon>{{ hasLabel(label.labelId) ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+                            {{ label.labelName }}
+                        </button>
+                    }
+                </div>
+            </mat-menu>
+        } @else {
+            <button mat-icon-button matTooltip="Delete forever" (click)="deleteForever()">
+                <mat-icon>delete_forever</mat-icon>
+            </button>
+
+            <button mat-icon-button matTooltip="Restore" (click)="restore()">
+                <mat-icon>restore_from_trash</mat-icon>
+            </button>
+        }
+
+    </div>
+
+    @if (isPaletteOpen) {
+
+        <div class="palette" (click)="$event.stopPropagation()">
+
+            @for (color of colors; track color) {
+
+                <span
+                    class="swatch"
+                    [style.background]="color"
+                    [class.selected]="note.color === color"
+                    (click)="setColor(color)"></span>
+
+            }
+
+        </div>
+
+    }
+
+</div>

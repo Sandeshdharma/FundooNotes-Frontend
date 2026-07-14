@@ -16,6 +16,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
 import { NotificationService } from '../../../services/notification.service';
 @Component({
   selector: 'app-signup',
@@ -29,12 +31,15 @@ import { NotificationService } from '../../../services/notification.service';
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './signup.html',
   styleUrl: './signup.scss'
 })
 export class Signup {
+
+  loading = false;
 
   hidePassword = true;
 
@@ -111,6 +116,8 @@ export class Signup {
     return;
   }
 
+  this.loading = true;
+
   const signupData = {
 
     firstName: this.signupForm.value.firstName!,
@@ -127,6 +134,8 @@ export class Signup {
 
     next: (response) => {
 
+      this.loading  = false;
+
       console.log('Registration Successful');
 
 
@@ -136,6 +145,8 @@ export class Signup {
     },
 
     error: (error) => {
+
+      this.loading = false;
 
       console.log('Registration Failed');
 

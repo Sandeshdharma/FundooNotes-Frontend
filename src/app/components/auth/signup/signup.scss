@@ -2,20 +2,23 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  height: 100vh;
   background-color: #f8f9fa;
   padding: 20px;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 /* Main Card */
 .signup-card {
-  width: 900px;
-  min-height: 600px;
+  width: 750px;
+  max-height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  padding: 48px;
+  padding: 32px;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
   background: white;
@@ -23,14 +26,14 @@
 
 /* Left Section */
 .left-section {
-  flex: 0 0 58%;
+  flex: 0 0 62%;
   display: flex;
   flex-direction: column;
 }
 
 /* Right Section */
 .right-section {
-  flex: 0 0 32%;
+  flex: 0 0 35%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -38,23 +41,23 @@
 }
 
 .right-section img {
-  width: 240px;
-  margin-bottom: 20px;
+  width: 220px;
+  margin-bottom: 16px;
 }
 
 .right-section p {
   text-align: center;
   color: #5f6368;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 /* Logo */
 
 .logo {
-  font-size: 40px;
+  font-size: 32px;
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .blue {
@@ -81,16 +84,16 @@
 
 h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 400;
   color: #202124;
 }
 
 .subtitle {
-  margin-top: 12px;
-  margin-bottom: 30px;
+  margin-top: 8px;
+  margin-bottom: 20px;
   color: #5f6368;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 /* Row Layout */
@@ -116,7 +119,7 @@ h1 {
 
 mat-form-field {
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: 0px;
 }
 
 /* Hint Text */
@@ -124,20 +127,23 @@ mat-form-field {
 .hint {
   font-size: 13px;
   color: #5f6368;
-  margin-top: -5px;
-  margin-bottom: 18px;
-}
-
-/* Checkbox */
-
-mat-checkbox {
-  margin-top: 10px;
+  margin-top: -2px;
+  margin-bottom: 12px;
 }
 
 /* Bottom Buttons */
 
+.show-password-container {
+  margin-top: -5px;
+  margin-bottom: 12px;
+}
+
+.show-password-container mat-checkbox {
+  margin-top: 0;
+}
+
 .bottom-section {
-  margin-top: 35px;
+  margin-top: 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -147,7 +153,7 @@ mat-checkbox {
   text-decoration: none;
   color: #1a73e8;
   font-weight: 500;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .bottom-section button {
@@ -194,5 +200,31 @@ mat-checkbox {
   h1 {
     font-size: 28px;
   }
+
+}
+
+.loading-content{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+}
+
+.loading-content span{
+
+    color:white;
+
+    font-size:14px;
+
+}
+
+.signup-btn{
+
+    min-width:170px;
 
 }

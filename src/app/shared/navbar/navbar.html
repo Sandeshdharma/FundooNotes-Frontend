@@ -2,15 +2,15 @@
 
     <div class="left">
 
-        <button mat-icon-button>
+        <button mat-icon-button (click)="toggleSidenav()" matTooltip="Main menu">
 
             <mat-icon>menu</mat-icon>
 
         </button>
 
-        <img src="assets/images/keep.png" class="logo">
+        <img src="assets/images/keep2.png" class="logo">
 
-        <span class="title">Fundoo Notes</span>
+        <span class="title">Fundoo</span>
 
     </div>
 
@@ -22,12 +22,13 @@
 
     <div class="right">
 
-        <button mat-icon-button>
+        <button mat-icon-button (click)="refreshNotes()" matTooltip="Refresh">
             <mat-icon>refresh</mat-icon>
         </button>
 
-        <button mat-icon-button>
-            <mat-icon>view_agenda</mat-icon>
+        <button mat-icon-button (click)="toggleView()"
+            [matTooltip]="gridView() ? 'List view' : 'Grid view'">
+            <mat-icon>{{ gridView() ? 'view_agenda' : 'grid_view' }}</mat-icon>
         </button>
 
         <button mat-icon-button>
@@ -38,9 +39,36 @@
             <mat-icon>apps</mat-icon>
         </button>
 
-        <button mat-icon-button>
-            <mat-icon>account_circle</mat-icon>
+        <button mat-icon-button class="avatar-button" [matTooltip]="userEmail" [matMenuTriggerFor]="profileMenu">
+            <span class="avatar">{{ userInitial }}</span>
         </button>
+
+        <mat-menu #profileMenu="matMenu" xPosition="before" class="profile-menu">
+            <div class="profile-header" (click)="$event.stopPropagation()">
+                <div class="large-avatar">{{ userInitial }}</div>
+                <div class="greeting">Hi, {{ userName }}!</div>
+                <div class="email-bottom">{{ userEmail }}</div>
+            </div>
+            
+            <mat-divider></mat-divider>
+            
+            <div class="profile-actions">
+                <button mat-button class="action-btn" (click)="addAccount()">
+                    <mat-icon>person_add</mat-icon>
+                    Add account
+                </button>
+                <button mat-button class="action-btn" (click)="signOut()">
+                    <mat-icon>logout</mat-icon>
+                    Sign out
+                </button>
+            </div>
+            
+            <mat-divider></mat-divider>
+            
+            <div class="profile-footer">
+                <a href="javascript:void(0)">Privacy Policy</a> • <a href="javascript:void(0)">Terms of Service</a>
+            </div>
+        </mat-menu>
 
     </div>
 
